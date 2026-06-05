@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    // ! ===== AI AGENTS =====
+    {
+      "label": "🤖 Claude Code",
+      "type": "shell",
+      "command": "claude --allow-dangerously-skip-permissions",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
+    },
+    {
+      "label": "💻 Opencode",
+      "type": "shell",
+      "command": "opencode",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
+    },
+    {
+      "label": "🐙 Copilot",
+      "type": "shell",
+      "command": "copilot --allow-all",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false
+      }
+    },
+    {
+      "label": "🛸 Antigravity",
+      "type": "shell",
+      "command": "agy --dangerously-skip-permissions",
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
+    }
+  ]
+}
