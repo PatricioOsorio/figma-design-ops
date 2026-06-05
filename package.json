@@ -1,0 +1,13 @@
+{
+  "name": "figma-design-ops",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "AI-orchestrated Figma design operations via MCP + harness engineering",
+  "scripts": {
+    "sync": "node harness/scripts/sync.mjs all",
+    "sync:claude": "node harness/scripts/sync.mjs claude",
+    "sync:gemini": "node harness/scripts/sync.mjs gemini",
+    "sync:github": "node harness/scripts/sync.mjs github"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "feature": "",
+  "figma_file": "",
+  "figma_page": "",
+  "complexity": "",
+  "lane": "fast",
+  "status": "pending",
+  "description": "",
+  "tasks": [],
+  "target_nodes": {
+    "create": [],
+    "modify": [],
+    "audit": []
+  },
+  "skills_required": [],
+  "constraints": {
+    "design_system": "",
+    "naming_convention": "",
+    "variable_collections": []
+  },
+  "audit": {
+    "wcag_score": null,
+    "lint_violations": null,
+    "component_score": null,
+    "evidence_path": ""
+  },
+  "metrics": {
+    "started_at": "",
+    "duration_sec": 0,
+    "mcp_calls": 0
+  },
+  "handoff": {
+    "blocked": false,
+    "reason": "",
+    "next_action": ""
+  }
+}
