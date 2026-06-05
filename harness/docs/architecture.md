@@ -2,9 +2,8 @@
 
 ## Overview
 
-This project orchestrates Figma design operations through AI agents using the
-Model Context Protocol (MCP). There is no application code — the repository contains
-only harness configuration, agent definitions, and skills.
+This project orchestrates Figma design operations through a single AI agent using the
+Model Context Protocol (MCP). No application code — only harness configuration, agent definition, and skills.
 
 ## MCP Server
 
@@ -15,22 +14,27 @@ only harness configuration, agent definitions, and skills.
 
 ## Agent Topology
 
+Single agent: `operator`
+
 ```
-orchestrator → designer → auditor
-                  ↑
-              explore (fallback)
+F0 Startup/Context → F0.5 Human Checkpoint → F1 Execute → F2 Self-audit → F3 Close
+                              ↑__________________________|
+                          (adjust: update context + re-present, max 2x)
+                                         ↑_____________|
+                                     (one fix pass if F2 REJECTED)
 ```
 
 | Agent | Role | Tools | MCP Access |
 |---|---|---|---|
-| orchestrator | Leader, routes tasks | Read-only | No |
-| designer | Executes Figma changes | Read + Write + MCP | Yes |
-| auditor | Verifies via audits | Read + Write + MCP | Yes |
-| explore | Inspects current state | Read + MCP (read-only) | Yes (read) |
+| operator | All phases: context, checkpoint, execute, self-audit, close | Read + Write + Edit + MCP | Yes (read+write) |
 
-## Lane Routing
+No subagents. Source of truth: `.opencode/agents/operator.md`
 
-All tasks use fast lane: `orchestrator → designer → auditor`
+## Execution Flow
+
+All tasks: single sequential pass through F0 → F0.5 → F1 → F2 → F3.
+
+Human approves at F0.5 before any MCP write. MCP reads allowed before checkpoint.
 
 ## Skills
 
@@ -61,7 +65,7 @@ All tasks use fast lane: `orchestrator → designer → auditor`
 
 ## Verification
 
-No lint/test/build. Verification is via MCP audit skills:
+No lint/test/build. Verification is via MCP audit skills (F2 self-audit):
 1. WCAG accessibility audit (0-100 score per category)
 2. Design lint (rule violations by severity)
 3. Component analysis (scorecard)

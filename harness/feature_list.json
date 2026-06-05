@@ -1,11 +1,24 @@
 {
   "project": "figma-design-ops",
-  "figma_file": "",
+  "figma_file": "lZZS9ohUhjDLXECtOqK7JW",
   "rules": {
     "one_feature_at_a_time": true,
     "require_audit_to_close": true
   },
   "verification_gate": "auditor APPROVED verdict with evidence in harness/progress/current.md",
   "valid_statuses": ["pending", "in_progress", "done", "blocked"],
-  "features": []
+  "features": [
+    {
+      "id": "review_wallet",
+      "name": "Verify Figma access and Bridge",
+      "status": "done",
+      "figma_file": "lZZS9ohUhjDLXECtOqK7JW"
+    },
+    {
+      "id": "component_card",
+      "name": "Generate Card Components using tokens and atomic design",
+      "status": "pending",
+      "figma_file": "lZZS9ohUhjDLXECtOqK7JW"
+    }
+  ]
 }

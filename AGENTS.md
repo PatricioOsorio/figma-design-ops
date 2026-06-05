@@ -1,62 +1,113 @@
 # AGENTS.md — Figma Design Ops Harness
 
-> Entry point for every agent in this repository.
-> Goal: orchestrate Figma design operations via MCP with structured quality gates.
+> Entry point for the operator agent.
+> Goal: reliable, audited Figma design changes via MCP — single agent, no subagents.
 
 ---
 
 ## 1) Objectives and SLOs
 
-- Primary objective: reliable, audited Figma design changes via AI agents.
-- Quality objective: every design change verified by MCP audit skills before close.
-- Cost objective: minimize repeated Figma exploration and MCP calls across subagents.
+- Primary objective: reliable, audited Figma design changes via MCP.
+- Quality objective: every change verified by MCP audit skills before close.
+- Cost objective: zero re-discovery between phases — context JSON + skill files read once per session.
 
 ### Execution SLO targets
 
-- `fast lane` p50 <= 5 minutes, p95 <= 8 minutes.
-- `first-pass success` >= 80%.
+- p50 <= 5 minutes, p95 <= 8 minutes.
+- First-pass success >= 80%.
 
 ## 2) Canonical startup (mandatory)
 
 1. Read `harness/progress/current.md`.
 2. Read `harness/feature_list.json`.
-3. Build/update a single context artifact: `harness/progress/context_<feature>.json`.
-4. If missing, clone from `harness/progress/context_template.json` and fill all required keys before delegation.
+3. Build/update `harness/progress/context_<feature>.json`.
+4. If missing, clone from `harness/progress/context_template.json` and fill all required keys before executing.
 
 ## 3) Agent topology
 
-| Agent | Role | MCP Access | Writes Code |
-|---|---|---|---|
-| `orchestrator` | Leader — routes, coordinates, enforces policy | No | No |
-| `designer` | Executes Figma changes via MCP skills | Yes (read+write) | No |
-| `auditor` | Verifies changes via MCP audit skills | Yes (read+write) | No |
-| `explore` | Read-only Figma state inspector | Yes (read-only) | No |
+Single agent: `operator`
 
-No agent writes application code. All changes happen in Figma via MCP tool calls.
+| Agent | Role | MCP Access |
+|---|---|---|
+| `operator` | Builds context, executes Figma changes via MCP skills, self-audits, closes feature | Yes (read+write) |
 
-## 4) Lane routing policy
+No subagents. No orchestrator. No delegation.
 
-### Fast lane (only lane)
+## 4) Execution flow (strictly sequential)
 
-All tasks use the fast lane:
+```
+F0 Startup/Context → F0.5 Human Checkpoint → F1 Execute → F2 Self-audit → F3 Close
+                              ↑__________________________|
+                          (adjust: update context + re-present, max 2x)
+                                         ↑_____________|
+                                     (one fix pass if REJECTED)
+```
 
-`orchestrator → designer → auditor`
+- **F0**: Build context JSON, set feature `in_progress`.
+- **F0.5**: Present plan (summary + MCP ops + risks) to human. Wait for explicit approval. `yes` → F1. `no` → stop. `adjust: <changes>` → update context JSON, re-present (max 2x). Never skip.
+- **F1**: Read SKILL.md files, confirm Figma state, execute MCP operations.
+- **F2**: Run WCAG audit, design lint, component analysis. Write evidence to `current.md`. Emit APPROVED or REJECTED.
+- **F3** (APPROVED only): Set feature `done`, append evidence, update history, reset `current.md`.
+- If REJECTED after one fix pass: stop, emit handoff report.
 
-Flow (strictly sequential, no parallel subagents):
-- Orchestrator builds context, routes to designer.
-- Designer reads skills, executes MCP operations.
-- Auditor verifies via audit skills, emits verdict.
-- If REJECTED: one fix pass through designer, then auditor again.
+No parallel MCP calls. No concurrent phases.
 
-Concurrency rule:
-- Never launch multiple subagents in parallel for the same feature.
-- Never launch more than one `designer` instance at once.
-- Never launch more than one `auditor` instance at once.
-- Rework loop is serial only: `designer (fix pass) → auditor (recheck)`.
+## 4.5) Human Checkpoint — F0.5 (mandatory)
+
+Before any MCP write operation, present the plan and wait for explicit human approval.
+
+### Plan format (markdown)
+
+```
+## Plan — <feature name>
+
+### Summary
+| Field | Value |
+|---|---|
+| Feature | <feature id> |
+| Page | <figma_page> |
+| Complexity | <complexity> |
+| Tasks | T1, T2, ... |
+
+### Tasks
+- **T1**: <description>
+- **T2**: <description>
+
+### Skills to use
+- `<skill name>` — <reason>
+
+### Target nodes
+- **Create**: <list or "none">
+- **Modify**: <list or "none">
+
+### Planned MCP operations
+1. <tool name> — <what it does, which node>
+2. ...
+
+### ⚠️ Risks
+- <destructive ops, shared style/variable changes, irreversible actions — or "none">
+
+---
+Shall I proceed? (yes / no / adjust: <your changes>)
+```
+
+### Response handling
+
+| Response | Action |
+|---|---|
+| `yes` | Proceed to F1 |
+| `no` | Stop. Write reason to `harness/progress/current.md`. Do not execute. |
+| `adjust: <changes>` | Update `context_<feature>.json`, re-present F0.5. Max 2 re-presentations; if still not approved → handoff. |
+
+### Hard rules
+
+- Never skip, even for trivial tasks.
+- MCP read-only calls (`get_metadata`, `get_design_context`, `get_variable_defs`, `get_screenshot`, `search_design_system`) allowed before checkpoint to populate the plan.
+- No MCP write calls before explicit `yes`.
 
 ## 5) Context contract (anti re-discovery)
 
-`harness/progress/context_<feature>.json` is source of truth for every subagent call.
+`harness/progress/context_<feature>.json` is source of truth.
 
 Minimum required keys:
 - `feature`, `figma_file`, `figma_page`, `complexity`, `lane`
@@ -65,23 +116,19 @@ Minimum required keys:
 - `skills_required` (array of `{name, path, reason}` — `path` must point to an existing `SKILL.md`)
 - `constraints` (design system, naming conventions, variable collections)
 
-Rule: subagents must consume this file first and avoid re-reading global docs unless a field is missing.
+Rule: consume this file first. Avoid re-reading global docs unless a field is missing.
 
-Mandatory designer order:
-`skills → reference state → execute → verify`
+Execution order: `skills → reference state → execute → verify`
 
-The orchestrator must always pass:
+Always pass to self (pre-flight check):
 - `skills_required` with explicit paths to `SKILL.md` files (names without paths forbidden)
 - `target_nodes` with specific Figma node paths/names
-- `forbidden_actions` (`no broad Figma exploration`, `no feature status updates by designer`)
-- `pre_flight_ok: true` only after verifying context completeness
 
-### 5.1 Designer zero-inference rule
+### 5.1 Zero-inference rule
 
-- Designer MUST read every `SKILL.md` listed in `skills_required[].path` before the first MCP call.
-- Designer MUST include `skills_consumed` array in its output.
-- Orchestrator MUST reject designer result if `skills_consumed` is empty when `skills_required` was non-empty.
-- Designer MUST NOT infer skill content from memory. If a `SKILL.md` path does not exist on disk, designer stops with `status: blocked, missing_field: skills_required[<index>].path`.
+- Read every `SKILL.md` listed in `skills_required[].path` before the first MCP call.
+- Do NOT infer skill content from memory.
+- If a `SKILL.md` path does not exist on disk, stop: `status: blocked, missing_field: skills_required[<index>].path`.
 
 ## 6) Hard guardrails
 
@@ -95,34 +142,33 @@ The orchestrator must always pass:
 
 ## 7) Time/token control policy
 
-- Subagent budget defaults:
-  - `maxTurns`: 6
-  - `maxReadFiles`: 12
-  - `maxRetries`: 1
-- Stop-loss:
-  - if task exceeds 2 iterations or 5 minutes, stop and return human handoff plan.
-- **Human Handoff Policy:** If any agent loop fails a step more than 2 consecutive times, the agent must immediately stop attempts. Compile a handoff report:
-  1. What was attempted.
-  2. The exact error/blockage.
-  3. Hypotheses of what is wrong.
-  4. Questions for the human operator.
+- Budget: `maxTurns`: 40, `maxReadFiles`: 20, `maxRetries`: 1.
+- Stop-loss: if task exceeds 2 iterations or 5 minutes, stop and return human handoff plan.
+- **Human Handoff Policy:** If a step fails more than 2 consecutive times:
+  1. Stop attempting.
+  2. Read and search `harness/progress/history.md` for matching error/blockage patterns.
+  3. If past solution found: apply once, retry.
+  4. If still failing, compile handoff report:
+     1. What was attempted.
+     2. Exact error/blockage.
+     3. History solutions searched and outcomes.
+     4. Hypotheses.
+     5. Questions for human operator.
 
-## 8) Verification policy
+## 8) Verification policy (F2)
 
-- Preferred order in `auditor`:
-  1. WCAG accessibility audit on changed components,
-  2. Design lint on changed frames/pages,
-  3. Component analysis on changed component sets,
-  4. Evidence compilation in `harness/progress/current.md`.
-- Always append evidence to `harness/progress/current.md`.
+Mandatory order:
+1. WCAG accessibility audit on changed components — pass: score ≥ 80.
+2. Design lint on changed frames/pages — pass: zero critical violations.
+3. Component analysis on changed component sets — pass: all mandatory states present.
+4. Write evidence to `harness/progress/current.md`.
 
-## 9) Session close
+## 9) Session close (F3)
 
-Before ending:
-
-1. Feature status updated in `harness/feature_list.json`.
-2. Summary moved from `harness/progress/current.md` to `harness/progress/history.md`.
-3. `harness/progress/current.md` reset to template.
+1. Feature status → `done` in `harness/feature_list.json`.
+2. Move summary to `harness/progress/history.md`.
+   - Rule: only high-value entries (resolved blockages, design system updates, structural constraints, token decisions).
+3. Reset `harness/progress/current.md` to template.
 4. No temporary artifacts left.
 
 ## 10) Repository map
@@ -133,13 +179,13 @@ Before ending:
 | `harness/progress/current.md` | Live session log + audit evidence |
 | `harness/progress/history.md` | Historical log |
 | `harness/progress/context_template.json` | Canonical template for feature execution context |
-| `harness/progress/context_<feature>.json` | Shared execution context |
+| `harness/progress/context_<feature>.json` | Execution context (source of truth per session) |
 | `harness/docs/architecture.md` | Architecture + skills table |
 | `harness/docs/conventions.md` | Naming and structure conventions |
 | `harness/docs/verification.md` | Verification via MCP audits |
 | `harness/CHECKPOINTS.md` | Session close criteria |
 | `harness/scripts/` | Multi-vendor agent sync tooling |
-| `.opencode/agents/` | Agent definitions (source of truth) |
+| `.opencode/agents/` | Agent definition (source of truth) |
 | `.opencode/opencode.json` | MCP + agent config (source of truth) |
 | `.agents/skills/` | Figma operation skills |
 
@@ -157,3 +203,27 @@ Safety override: plain language for destructive or irreversible Figma operations
 - **Figma file key:** Specified per-feature in `harness/feature_list.json` or context JSON
 - **Important:** Always verify the correct Figma file is open in Desktop before executing operations
 - **Plugin API rules:** Scripts use plain JS with top-level `await` + `return`, no IIFE, no `figma.closePlugin()`
+
+## 13) Design Token Rules
+
+**Golden Rule:** Never hardcode literal values — always bind to design tokens.
+
+**Consumption Priority (Layer 2 → Layer 1):**
+1. **Layer 2 — Wallet Theme** (semantic: `color/brand/primary`, `spacing/md`, `radius/sm`, …)
+2. **Layer 1 — tailwind-4** primitives — only when no semantic token covers the use case
+3. **Neither exists** → stop and ask: "Should I add a semantic token to Wallet Theme?"
+
+> Always fetch current tokens live via MCP `get_variable_defs` or `use_figma` running `figma.variables.getLocalVariables()`
+> Never maintain a static token list here — it drifts.
+
+**Two-Layer Architecture:** Semantic tokens MUST point as `VARIABLE_ALIAS` to Layer 1 primitives — never to hardcoded values.
+
+## 14) Figma Component Architecture (Atomic Design)
+
+### Hierarchy
+| Level | Prefix | Rule |
+|-------|--------|------|
+| **Atom** | `atom/` | Smallest unit. May nest atoms only for composition (e.g. `atom/Button` → `atom/Icon`). |
+| **Molecule** | `molecule/` | 2+ atoms. Never detach atom instances — create atom variants instead. |
+| **Organism** | `organism/` | Molecules + atoms. Complex UI sections. |
+| **Template** | `template/` | Page-level layout with placeholder content. |

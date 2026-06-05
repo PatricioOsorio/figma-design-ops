@@ -1,0 +1,48 @@
+{
+  "feature": "review_wallet",
+  "figma_file": "lZZS9ohUhjDLXECtOqK7JW",
+  "figma_page": "",
+  "complexity": "low",
+  "lane": "fast",
+  "status": "done",
+  "description": "Comprobar el acceso al MCP y revisar el archivo de Figma wallet-app-course en el nodo 36:1004",
+  "tasks": [
+    {
+      "id": "T1",
+      "status": "done",
+      "description": "Comprobar conexión MCP con figma-console"
+    },
+    {
+      "id": "T2",
+      "status": "done",
+      "description": "Revisar metadatos y contenido del nodo 36:1004"
+    }
+  ],
+  "target_nodes": {
+    "create": [],
+    "modify": [],
+    "audit": ["36:1004"]
+  },
+  "skills_required": [],
+  "constraints": {
+    "design_system": "",
+    "naming_convention": "",
+    "variable_collections": []
+  },
+  "audit": {
+    "wcag_score": null,
+    "lint_violations": null,
+    "component_score": null,
+    "evidence_path": ""
+  },
+  "metrics": {
+    "started_at": "2026-06-05T12:47:00-06:00",
+    "duration_sec": 0,
+    "mcp_calls": 0
+  },
+  "handoff": {
+    "blocked": false,
+    "reason": "",
+    "next_action": ""
+  }
+}

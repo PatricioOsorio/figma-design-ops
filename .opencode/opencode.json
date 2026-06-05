@@ -1,5 +1,6 @@
 {
-  "mcpServers": {
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
     "figma-console": {
       "command": "npx",
       "args": ["-y", "figma-console-mcp@latest"],
@@ -10,7 +11,7 @@
     }
   },
   "agent": {
-    "default": "orchestrator"
+    "default": "operator"
   },
   "skills": {
     "path": ".agents/skills"
