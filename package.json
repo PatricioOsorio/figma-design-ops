@@ -9,5 +9,8 @@
     "sync:claude": "node harness/scripts/sync.mjs claude",
     "sync:gemini": "node harness/scripts/sync.mjs gemini",
     "sync:github": "node harness/scripts/sync.mjs github"
+  },
+  "dependencies": {
+    "figma-console-mcp": "^1.30.0"
   }
 }

@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "skills": {
+    "caveman": {
+      "source": "juliusbrussee/caveman",
+      "sourceType": "github",
+      "skillPath": "skills/caveman/SKILL.md",
+      "computedHash": "dfbf85749fd474feeb0bbe60c779795ecd5dbec0083299b56e68916bc3ddd8c9"
+    },
+    "figjam-create-content": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figjam-create-content/SKILL.md",
+      "computedHash": "4f603e8aabf006d29a6639c8a94dcbd723aa5192d2b44a666331b1f631e9925f"
+    },
+    "figma-analyze-component-set": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-analyze-component-set/SKILL.md",
+      "computedHash": "54fef797303e47f459d5cb118182f7c527bab5744dc85c872bd51f058fa3ea70"
+    },
+    "figma-annotations": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-annotations/SKILL.md",
+      "computedHash": "6ca97e3c9188d4b19cd544e85cc72c709b976387476defeb4f2fc6382322a8f6"
+    },
+    "figma-arrange-component-set": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-arrange-component-set/SKILL.md",
+      "computedHash": "ac0e84082fb41b8c62d0454c6a4f6711e45e1c0429b6f0c213ac24a1f00b3ef1"
+    },
+    "figma-audit-accessibility": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-audit-accessibility/SKILL.md",
+      "computedHash": "03212794a5d03be7294a88c7369431ff2ee50634704ef661ea778567a3743cc3"
+    },
+    "figma-blame-node": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-blame-node/SKILL.md",
+      "computedHash": "f1b08d899dddd1a28cc6f2819d7406280d4a868732fef8d3ec01a1f8c7b994d9"
+    },
+    "figma-check-design-parity": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-check-design-parity/SKILL.md",
+      "computedHash": "09ac2f3ce964031e6e4d5a8370c14a8c5040acf338b70485f8b593b381ee5563"
+    },
+    "figma-comments": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-comments/SKILL.md",
+      "computedHash": "7dca7d4fca27035de09af0f501fcd6d3002d8973ac45a3c0ce21d0bd25612cc8"
+    },
+    "figma-component-properties": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-component-properties/SKILL.md",
+      "computedHash": "51d37abd6093a2542c674a8c3fea3a4b2f5805cdd75e5de1dcd3eeeb3fee59b6"
+    },
+    "figma-deep-component": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-deep-component/SKILL.md",
+      "computedHash": "752b9aa36d59f1735992f9d1db562cfaac246fca7d8d0d14e4944f9f66ad4f42"
+    },
+    "figma-design-system-inventory": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-design-system-inventory/SKILL.md",
+      "computedHash": "9895a292f3a51f9c320a813fe9961bdfb1c5f6e52eff483b27a8107364dc6162"
+    },
+    "figma-export-tokens": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-export-tokens/SKILL.md",
+      "computedHash": "79ee31dd05d406ba71f72429f60c2dd408bbff368b597b8d5ad30eb21fe5be81"
+    },
+    "figma-generate-changelog": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-generate-changelog/SKILL.md",
+      "computedHash": "b389479f62eb826f9bce1ae734bec89f9d7d7077b3cd7627b933e75e06eb5e80"
+    },
+    "figma-generate-component-doc": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-generate-component-doc/SKILL.md",
+      "computedHash": "924f4fe1f8d8487290ddd548288aa4268647bb65d92f1715d7f719f85db4026c"
+    },
+    "figma-import-tokens": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-import-tokens/SKILL.md",
+      "computedHash": "aa907dc356366af0a1fcb75ab1e83c39ed8855dc1633af524b191c19685fce31"
+    },
+    "figma-library-variables": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-library-variables/SKILL.md",
+      "computedHash": "b5c05548070177e072032ae70d4418aa4058d2e5ecba4750247e2b40218867d7"
+    },
+    "figma-lint-design": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-lint-design/SKILL.md",
+      "computedHash": "28bbef412b3f34c8d940eb5adbf50bbfea999d05ee9fa537dfd7231e9a17783a"
+    },
+    "figma-manage-variables": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-manage-variables/SKILL.md",
+      "computedHash": "0d5f1c857e860e7aae0813b7b8687c1f73e42ed1dcacd4c39b3e74abc04f8bb7"
+    },
+    "figma-scan-code-accessibility": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-scan-code-accessibility/SKILL.md",
+      "computedHash": "871c68cc9a6187c4b802c6d03266981947c9bd0ae6ffb379b36a9eb075c97f13"
+    },
+    "figma-setup-design-tokens": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-setup-design-tokens/SKILL.md",
+      "computedHash": "e6df8311106dd80c95a54e8397b4d926f98abda61d144481efcbe191488cb7d9"
+    },
+    "figma-slides": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-slides/SKILL.md",
+      "computedHash": "ca8dffb6f59902acccff9badef8ce75dc6c8ff9c9abdc107cadf3c33ebac07da"
+    },
+    "figma-version-history": {
+      "source": "southleft/figma-console-mcp-skills",
+      "sourceType": "github",
+      "skillPath": "skills/figma-version-history/SKILL.md",
+      "computedHash": "6bdf011d351784643b600ae78d061e9d9bba77971b33e44070dc6e8f604b1db8"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "063a0e6448123cd359ad0044cc46b0e490cc7964d45ef4bb9fd842bd2ffbca67"
+    },
+    "skill-creator": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "computedHash": "5ea13a6d9f0d4bb694405d79acd00cadec0d21bb138c4dd10fcf3c500cb835c2"
+    }
+  }
+}
